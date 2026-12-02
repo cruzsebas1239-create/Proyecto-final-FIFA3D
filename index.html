@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIFA 3D WebGL - Arquitectura MVC</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- Lienzo WebGL -->
+    <div id="webgl-container"></div>
+
+    <!-- HUD / Marcador en pantalla -->
+    <div id="hud" class="hidden">
+        <div class="scoreboard">
+            <div class="team home">
+                <span id="hud-home-name">COL</span>
+                <span id="hud-home-score" class="score">0</span>
+            </div>
+            <div class="match-info">
+                <span id="hud-time">00:00</span>
+                <span id="hud-half">1T</span>
+            </div>
+            <div class="team away">
+                <span id="hud-away-score" class="score">0</span>
+                <span id="hud-away-name">ARG</span>
+            </div>
+        </div>
+        <div class="player-indicator">
+            Jugador Activo: <strong id="hud-active-player">James R. (10)</strong> | 
+            Táctica: <strong id="hud-tactic">Ofensiva</strong>
+        </div>
+        <div class="controls-help">
+            <span><b>WASD / Flechas:</b> Mover</span>
+            <span><b>ESPACIO:</b> Patear / Tiro al arco</span>
+            <span><b>E:</b> Pase corto</span>
+            <span><b>Q:</b> Cambiar jugador</span>
+            <span><b>T:</b> Cambiar Táctica (Strategy)</span>
+        </div>
+    </div>
+
+    <!-- Banner de Gol -->
+    <div id="goal-banner" class="hidden">
+        <h1>¡GOOOOOOL!</h1>
+        <p id="goal-scorer-text">Anotado por Jugador</p>
+    </div>
+
+    <!-- Menú Principal -->
+    <div id="main-menu" class="overlay">
+        <div class="menu-card">
+            <h1>FIFA 3D <span class="badge">WebGL MVC</span></h1>
+            <p class="subtitle">Simulador de Fútbol Orientado a Objetos</p>
+            
+            <div class="team-selector">
+                <div>
+                    <label for="select-home">Equipo Local</label>
+                    <select id="select-home">
+                        <option value="COL" selected>Colombia (COL)</option>
+                        <option value="BRA">Brasil (BRA)</option>
+                        <option value="ESP">España (ESP)</option>
+                    </select>
+                </div>
+                <div class="vs">VS</div>
+                <div>
+                    <label for="select-away">Equipo Visitante</label>
+                    <select id="select-away">
+                        <option value="ARG" selected>Argentina (ARG)</option>
+                        <option value="FRA">Francia (FRA)</option>
+                        <option value="GER">Alemania (GER)</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="btn-start-match" class="btn-primary">JUGAR PARTIDO</button>
+        </div>
+    </div>
+
+    <!-- Pantalla Final del Partido -->
+    <div id="end-menu" class="overlay hidden">
+        <div class="menu-card">
+            <h2>FINAL DEL PARTIDO</h2>
+            <div id="final-score-display" class="final-score">COL 0 - 0 ARG</div>
+            <div id="match-stats-summary" class="stats-box"></div>
+            <button id="btn-restart-match" class="btn-primary">VOLVER AL MENÚ</button>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

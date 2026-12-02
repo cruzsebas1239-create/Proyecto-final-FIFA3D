@@ -1,0 +1,32 @@
+@startuml
+left to right direction
+actor "Jugador (Usuario)" as Usuario
+actor "Sistema / IA" as IA
+
+rectangle "FIFA 3D WebGL (MVC)" {
+  usecase "Seleccionar equipos y configurar partido" as UC1
+  usecase "Iniciar partido (1T / 2T)" as UC2
+  usecase "Mover jugador activo" as UC3
+  usecase "Realizar pase corto" as UC4
+  usecase "Patear / Tirar al arco" as UC5
+  usecase "Cambiar jugador activo" as UC6
+  usecase "Cambiar estrategia táctica (Ofensiva/Defensiva)" as UC7
+  usecase "Controlar movimiento y tiros de IA" as UC8
+  usecase "Resolver colisiones, posesión y atajadas" as UC9
+  usecase "Detectar gol y actualizar marcador" as UC10
+  usecase "Consultar estadísticas finales del partido" as UC11
+}
+
+Usuario --> UC1
+Usuario --> UC2
+Usuario --> UC3
+Usuario --> UC4
+Usuario --> UC5
+Usuario --> UC6
+Usuario --> UC7
+Usuario --> UC11
+
+IA --> UC8
+IA --> UC9
+IA --> UC10
+@enduml

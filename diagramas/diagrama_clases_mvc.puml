@@ -1,0 +1,87 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+abstract class EntidadJuego {
+  +id: string
+  +posicion: Vector3D
+  +velocidad: Vector3D
+  +rotacionY: number
+  +{abstract} actualizar(dt)
+}
+
+abstract class Persona {
+  +nombre: string
+  +velocidadMaxima: number
+  +resistencia: number
+  +moverHacia(x, z, dt, factor)
+}
+
+abstract class ComponenteEstadio {
+  +nombre: string
+  +posicion: Vector3D
+  +{abstract} obtenerDimensiones()
+}
+
+EntidadJuego <|-- Persona
+Persona <|-- Jugador
+Jugador <|-- Portero
+Persona <|-- Arbitro
+EntidadJuego <|-- Balon
+
+ComponenteEstadio <|-- Cancha
+ComponenteEstadio <|-- Arco
+ComponenteEstadio <|-- Estadio
+
+class Vector3D
+class Jugador
+class Portero
+class Arbitro
+class Balon
+class Equipo
+class Cancha
+class Arco
+class Estadio
+class EstadisticasPartido
+class Partido
+
+Partido *-- Equipo
+Partido *-- Estadio
+Partido *-- Arbitro
+Partido *-- Balon
+Partido *-- EstadisticasPartido
+Equipo o-- Jugador
+
+abstract class EstrategiaIA {
+  +nombre: string
+  +{abstract} calcularMovimiento(jugador, balon, propio, rival, config)
+}
+EstrategiaIA <|-- EstrategiaOfensiva
+EstrategiaIA <|-- EstrategiaDefensiva
+Equipo --> EstrategiaIA
+
+abstract class EstadoPartido {
+  +nombreEstado: string
+  +{abstract} actualizar(partido, dt)
+}
+
+class GameConfigManager
+class EventBus
+class EntidadFactory
+
+class WebGLRendererView
+class HUDView
+
+class GameController
+class InputController
+class IAController
+class FisicaColisionesController
+class AudioController
+
+GameController --> Partido
+GameController --> WebGLRendererView
+GameController --> HUDView
+GameController --> InputController
+GameController --> IAController
+GameController --> FisicaColisionesController
+GameController --> AudioController
+@enduml
